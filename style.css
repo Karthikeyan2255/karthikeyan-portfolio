@@ -934,6 +934,7 @@ h3 {
   font-size: 17px;
   overflow: hidden;
   padding: 0;
+  filter: drop-shadow(0 3px 4px rgba(17, 27, 48, 0.18));
 }
 
 .tool-list b img,
