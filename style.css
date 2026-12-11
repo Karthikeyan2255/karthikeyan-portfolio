@@ -101,6 +101,13 @@ header.is-scrolled {
   font-weight: 450;
 }
 
+.brand img {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  object-fit: contain;
+}
+
 .brand i {
   width: 7px;
   height: 7px;
@@ -168,6 +175,15 @@ nav a:hover,
   box-shadow: 0 14px 36px rgba(17, 27, 48, 0.12);
 }
 
+.product-dropdown-menu::before {
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  left: 0;
+  height: 15px;
+  content: "";
+}
+
 .product-dropdown-menu a {
   display: flex;
   align-items: center;
@@ -211,6 +227,11 @@ nav a:hover,
   margin-left: auto;
   color: var(--muted);
   font-size: 14px;
+}
+
+.mobile-navigation {
+  display: none;
+  position: relative;
 }
 
 .button {
@@ -888,17 +909,20 @@ h3 {
 
 .tool-list {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 19px 8px;
 }
 
 .tool-list>span {
+  min-width: 0;
   font-size: 9px;
   color: var(--muted);
   display: flex;
   align-items: center;
   gap: 7px;
   flex-direction: column;
+  overflow-wrap: anywhere;
+  text-align: center;
 }
 
 .tool-list b {
@@ -1081,7 +1105,7 @@ footer a {
   }
 
   .tool-list {
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 
   .contact {
@@ -1117,8 +1141,140 @@ footer a {
     font-size: 16px;
   }
 
+  .brand img {
+    width: 30px;
+    height: 30px;
+    flex-basis: 30px;
+  }
+
   header>.button {
     display: none;
+  }
+
+  header > nav {
+    display: none;
+  }
+
+  .mobile-navigation {
+    display: block;
+  }
+
+  .mobile-navigation > summary {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .mobile-navigation > summary::-webkit-details-marker,
+  .mobile-product-dropdown > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .mobile-navigation > summary:focus-visible,
+  .mobile-product-dropdown > summary:focus-visible {
+    outline: 2.5px solid var(--blue);
+    outline-offset: 3px;
+    border-radius: 8px;
+  }
+
+  .mobile-navigation > summary img {
+    display: block;
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+  }
+
+  .mobile-navigation-menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    z-index: 1001;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: min(270px, calc(100vw - 40px));
+    padding: 10px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+    box-shadow: 0 14px 36px rgba(17, 27, 48, 0.12);
+    font-size: 14px;
+  }
+
+  .mobile-navigation-menu::before {
+    position: absolute;
+    right: 0;
+    bottom: 100%;
+    left: 0;
+    height: 10px;
+    content: "";
+  }
+
+  .mobile-navigation-menu > a,
+  .mobile-product-dropdown > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px;
+    border-radius: 10px;
+  }
+
+  .mobile-navigation-menu > a:hover,
+  .mobile-product-dropdown > summary:hover {
+    color: var(--blue);
+    background: var(--blue-subtle);
+  }
+
+  .mobile-product-dropdown > summary {
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .mobile-product-dropdown > summary::after {
+    content: "⌄";
+    transition: transform 0.2s ease;
+  }
+
+  .mobile-product-dropdown[open] > summary::after {
+    transform: rotate(180deg);
+  }
+
+  .mobile-product-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 6px 6px;
+    padding: 10px;
+    border-radius: 10px;
+    background: var(--surface-alt);
+  }
+
+  .mobile-product-link img {
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    object-fit: cover;
+  }
+
+  .mobile-product-link > span:nth-child(2) {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .mobile-product-link strong {
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .mobile-product-link small {
+    color: var(--muted);
+    font-size: 11px;
   }
 
   nav {
@@ -1130,10 +1286,6 @@ footer a {
     right: -8px;
     left: auto;
     transform: none;
-  }
-
-  header nav > a:last-child {
-    display: none;
   }
 
   .hero {
@@ -1247,7 +1399,7 @@ footer a {
   }
 
   .tool-list {
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 
   .background-foot {
@@ -2174,5 +2326,11 @@ footer a {
   .js .reveal {
     opacity: 1 !important;
     transform: none !important;
+  }
+}
+
+@media (max-width: 360px) {
+  .tool-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }

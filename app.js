@@ -15,6 +15,48 @@ document.querySelectorAll(".preview").forEach(link => {
   });
 });
 
+const productDropdown = document.querySelector(".product-dropdown");
+if (productDropdown) {
+  productDropdown.addEventListener("mouseleave", () => {
+    productDropdown.open = false;
+  });
+}
+
+const mobileNavigation = document.querySelector(".mobile-navigation");
+if (mobileNavigation) {
+  let closeTimeout;
+  const cancelClose = () => window.clearTimeout(closeTimeout);
+  const scheduleClose = () => {
+    cancelClose();
+    closeTimeout = window.setTimeout(() => {
+      mobileNavigation.open = false;
+    }, 150);
+  };
+
+  mobileNavigation.addEventListener("mouseenter", cancelClose);
+  mobileNavigation.addEventListener("mouseleave", scheduleClose);
+
+  const mobileNavigationMenu = mobileNavigation.querySelector(".mobile-navigation-menu");
+  if (mobileNavigationMenu) {
+    mobileNavigationMenu.addEventListener("mouseenter", cancelClose);
+    mobileNavigationMenu.addEventListener("mouseleave", scheduleClose);
+  }
+
+  mobileNavigation.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+      cancelClose();
+      mobileNavigation.open = false;
+    });
+  });
+
+  document.addEventListener("click", event => {
+    if (!mobileNavigation.contains(event.target)) {
+      cancelClose();
+      mobileNavigation.open = false;
+    }
+  });
+}
+
 // Scroll Reveal via IntersectionObserver
 const revealElements = document.querySelectorAll(".reveal");
 
